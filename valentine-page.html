@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        background: #ffe6f0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    h1 { color: #ff6699; font-size: 2.5rem; margin-bottom: 10px; }
+    p { color: #ff4d94; font-size: 1.3rem; margin-bottom: 20px; }
+    img { width: 150px; margin: 20px; }
+    .buttons { margin-top: 30px; }
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        margin: 10px;
+        border-radius: 12px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    #yesBtn { background-color: #ff99cc; color: white; }
+    #noBtn { background-color: #ffcccc; color: white; position: relative; }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute; width: 20px; height: 20px;
+        background: #ff6699; transform: rotate(-45deg);
+        animation: floatUp linear infinite;
+    }
+    .heart::before,
+    .heart::after {
+        content: ""; position: absolute; width: 20px; height: 20px; background: #ff6699; border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: 10px; top: 0; }
+    @keyframes floatUp { 0% {transform: translateY(0) rotate(-45deg); opacity:1;} 100% {transform: translateY(-600px) rotate(-45deg); opacity:0;} }
+
+    /* Confetti */
+    .confetti { position: absolute; width: 10px; height: 10px; opacity: 0.9; transform: rotate(45deg); animation: confettiFall 3s linear forwards; }
+    @keyframes confettiFall { 0% {transform: translateY(0) rotate(0deg);} 100% {transform: translateY(600px) rotate(360deg);} }
+
+    /* Bounce animation for Yes button */
+    @keyframes bounce { 0%, 100% {transform: scale(1);} 50% {transform: scale(1.2);} }
+</style>
+</head>
+<body>
+
+<h1>Hey Mahnoor 💖</h1>
+<img src="teddy-flowers.gif" alt="Cute Teddy with Flower">
+<p>Will you be my Valentine?</p>
+<div class="buttons">
+    <button id="yesBtn">Yes 💕</button>
+    <button id="noBtn">No 😢</button>
+</div>
+
+<script>
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+let noClickCount = 0;
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.animationDuration = (2 + Math.random()*3) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 500);
+
+// Yes button grows and bounces
+yesBtn.addEventListener('mouseover', () => {
+    let scale = 1 + Math.random() * 0.5;
+    yesBtn.style.transform = `scale(${scale})`;
+});
+yesBtn.addEventListener('click', () => {
+    // Create confetti
+    for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.backgroundColor = `hsl(${Math.random()*360}, 70%, 60%)`;
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 3000);
+    }
+    alert("Yay! 💖 You made my day, Mahnoor!");
+});
+
+// No button playful quiz
+noBtn.addEventListener('click', () => {
+    noClickCount++;
+    const top = Math.random() * (window.innerHeight - 100);
+    const left = Math.random() * (window.innerWidth - 100);
+    noBtn.style.top = top + 'px';
+    noBtn.style.left = left + 'px';
+    noBtn.style.position = 'absolute';
+
+    const questions = [
+        "Are you sure you don’t want to be my Valentine? 😏",
+        "Wouldn’t your day be happier with me? 😘",
+        "Do you secretly want to say yes? 💕",
+        "I won’t give up on you! 😝",
+        "Okay… last chance, say Yes! 💖"
+    ];
+
+    if(noClickCount <= questions.length){
+        alert(questions[noClickCount-1]);
+    }
+
+    // Make Yes button grow slightly every No click
+    let currentScale = parseFloat(yesBtn.style.transform.replace(/scale\((.*)\)/, '$1')) || 1;
+    yesBtn.style.transform = `scale(${currentScale + 0.1})`;
+    yesBtn.style.animation = 'bounce 0.5s';
+    setTimeout(() => yesBtn.style.animation = '', 500);
+});
+</script>
+
+</body>
+</html>
